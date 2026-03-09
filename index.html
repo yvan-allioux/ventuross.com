@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventuross — Validez votre idée de startup en 60 secondes</title>
+  <meta name="description" content="Ventuross analyse votre idée de startup avec des données de marché réelles, un scoring IA sur 4 axes et un plan d'action concret. De l'idée au business plan en 60 secondes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'monospace'],
+          },
+          colors: {
+            background: 'var(--background)',
+            foreground: 'var(--foreground)',
+            muted: 'var(--muted)',
+            'muted-foreground': 'var(--muted-foreground)',
+            card: 'var(--card)',
+            'card-foreground': 'var(--card-foreground)',
+            border: 'var(--border)',
+            input: 'var(--input)',
+            primary: 'var(--primary)',
+            'primary-foreground': 'var(--primary-foreground)',
+            destructive: 'var(--destructive)',
+          },
+          borderRadius: {
+            card: '0.625rem',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --muted: oklch(0.956 0 0);
+      --muted-foreground: oklch(0.556 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.145 0 0);
+      --border: oklch(0.922 0 0);
+      --input: oklch(0.922 0 0);
+      --primary: oklch(0.205 0 0);
+      --primary-foreground: oklch(0.985 0 0);
+      --destructive: oklch(0.704 0.191 22.216);
+    }
+
+    .dark {
+      --background: oklch(0.145 0 0);
+      --foreground: oklch(0.985 0 0);
+      --muted: oklch(0.205 0 0);
+      --muted-foreground: oklch(0.708 0 0);
+      --card: oklch(0.205 0 0);
+      --card-foreground: oklch(0.985 0 0);
+      --border: oklch(1 0 0 / 10%);
+      --input: oklch(1 0 0 / 15%);
+      --primary: oklch(0.922 0 0);
+      --primary-foreground: oklch(0.145 0 0);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-transition * {
+      transition: none !important;
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card hover */
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+    .dark .card-hover:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    /* Smooth transitions */
+    a, button, .transition-colors {
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    /* Radar chart */
+    .radar-bg { fill: var(--card); stroke: var(--border); }
+    .radar-grid { stroke: var(--border); fill: none; }
+    .radar-shape { fill: oklch(0.6 0.2 145 / 20%); stroke: oklch(0.6 0.2 145); stroke-width: 2; }
+    .radar-label { fill: var(--muted-foreground); font-size: 11px; }
+
+    /* Progress bars */
+    .progress-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--input);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    /* FAQ accordion */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Comparison table */
+    .comparison-table th, .comparison-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--background); }
+    ::-webkit-scrollbar-thumb { background: var(--muted-foreground); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b" style="background-color: oklch(from var(--background) l c h / 95%); backdrop-filter: blur(12px); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 text-lg font-bold tracking-tight" style="color: var(--foreground);">
+        <i data-lucide="sparkles" class="w-5 h-5" style="color: var(--primary);"></i>
+        Ventuross
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm" style="color: var(--muted-foreground);">
+        <a href="#features" class="hover:opacity-80">Fonctionnalités</a>
+        <a href="#pricing" class="hover:opacity-80">Pricing</a>
+        <a href="#faq" class="hover:opacity-80">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" class="p-2 rounded-lg hover:opacity-80" style="color: var(--muted-foreground);" aria-label="Toggle theme">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+        <a href="#cta-final" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">
+          Commencer
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="py-20 md:py-32">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-6" style="background-color: var(--muted); color: var(--muted-foreground); border: 1px solid var(--border);">
+            <i data-lucide="zap" class="w-3 h-3"></i>
+            Propulsé par l'IA — Données de marché réelles
+          </div>
+          <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-6" style="color: var(--foreground);">
+            Validez votre idée de startup<br>
+            <span style="color: var(--muted-foreground);">en 60 secondes</span>
+          </h1>
+          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8" style="color: var(--muted-foreground);">
+            Analyse de marché, scoring IA sur 4 axes, signaux communautaires et plan d'action concret. Tout ce qu'il faut pour passer de l'idée au lancement.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+            <a href="#cta-final" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-base font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Analyser mon idée gratuitement
+            </a>
+            <a href="#report" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-base font-medium border" style="color: var(--foreground); border-color: var(--border);">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              Voir une démo
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-4 text-sm" style="color: var(--muted-foreground);">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-4 h-4"></i>
+              Analyse en 60s
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+              Données de marché réelles
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="target" class="w-4 h-4"></i>
+              Plan d'action inclus
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero mockup -->
+        <div class="reveal mt-16 rounded-card border p-1" style="border-color: var(--border); background-color: var(--muted);">
+          <div class="rounded-lg p-6 md:p-8" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-3 h-3 rounded-full" style="background-color: var(--destructive);"></div>
+              <div class="w-3 h-3 rounded-full" style="background: oklch(0.8 0.15 85);"></div>
+              <div class="w-3 h-3 rounded-full" style="background: oklch(0.7 0.17 145);"></div>
+              <span class="ml-2 text-xs" style="color: var(--muted-foreground);">Ventuross — Analyse en cours</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="rounded-card p-4 text-center" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="text-3xl font-bold" style="color: oklch(0.6 0.2 145);">78</div>
+                <div class="text-xs mt-1" style="color: var(--muted-foreground);">/ 100 — Score Global</div>
+              </div>
+              <div class="rounded-card p-4 text-center" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="text-3xl font-bold" style="color: oklch(0.6 0.2 145);">$4.2B</div>
+                <div class="text-xs mt-1" style="color: var(--muted-foreground);">Taille du marché (TAM)</div>
+              </div>
+              <div class="rounded-card p-4 text-center" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="text-3xl font-bold" style="color: oklch(0.8 0.15 85);">12</div>
+                <div class="text-xs mt-1" style="color: var(--muted-foreground);">Concurrents identifiés</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem section -->
+    <section class="py-20" style="background-color: var(--muted);">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Lancer une startup sans données,<br>c'est jouer à la roulette</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">90% des startups échouent. La plupart n'ont jamais validé leur idée.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: oklch(0.704 0.191 22.216 / 15%);">
+              <i data-lucide="help-circle" class="w-5 h-5" style="color: var(--destructive);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">L'incertitude</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">90% des startups échouent. La plupart n'ont jamais validé leur idée avant de coder.</p>
+          </div>
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: oklch(0.704 0.191 22.216 / 15%);">
+              <i data-lucide="search" class="w-5 h-5" style="color: var(--destructive);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">La recherche manuelle</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Passer des semaines à éplucher Google, Reddit, Crunchbase pour comprendre le marché.</p>
+          </div>
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: oklch(0.704 0.191 22.216 / 15%);">
+              <i data-lucide="puzzle" class="w-5 h-5" style="color: var(--destructive);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Le manque de structure</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Avoir une bonne idée mais aucun cadre pour la transformer en business viable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Tout ce qu'il faut pour valider votre idée</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Un moteur d'analyse complet, automatisé par l'IA.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <div class="reveal card-hover rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--muted);">
+              <i data-lucide="lightbulb" class="w-5 h-5" style="color: var(--foreground);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Générateur d'idées IA</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Génère des idées de startups à haut potentiel basées sur les tendances actuelles. Définissez vos mots-clés et votre niveau de créativité.</p>
+          </div>
+          <!-- Feature 2 -->
+          <div class="reveal card-hover rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--muted);">
+              <i data-lucide="globe" class="w-5 h-5" style="color: var(--foreground);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Analyse de marché en temps réel</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Notre moteur interroge le web pour récupérer des données actualisées : taille du marché (TAM), taux de croissance, concurrents existants.</p>
+          </div>
+          <!-- Feature 3 -->
+          <div class="reveal card-hover rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--muted);">
+              <i data-lucide="bar-chart-3" class="w-5 h-5" style="color: var(--foreground);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Scoring sur 4 axes</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Chaque idée est évaluée sur : Dynamique du Marché, Sévérité du Problème, Faisabilité technique, Potentiel Financier. Un Score Global synthétise le tout.</p>
+          </div>
+          <!-- Feature 4 -->
+          <div class="reveal card-hover rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--muted);">
+              <i data-lucide="message-circle" class="w-5 h-5" style="color: var(--foreground);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Signaux communautaires</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Scan automatique des discussions Reddit et forums pour détecter les vrais pain points et opportunités de niche mentionnés par de vraies personnes.</p>
+          </div>
+          <!-- Feature 5 -->
+          <div class="reveal card-hover rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--muted);">
+              <i data-lucide="layers" class="w-5 h-5" style="color: var(--foreground);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Frameworks business automatisés</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Recevez instantanément : une Value Ladder complète, un Score ACP (Audience/Communauté/Produit) et un Plan Go-To-Market sur 4 semaines.</p>
+          </div>
+          <!-- Feature 6 -->
+          <div class="reveal card-hover rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--muted);">
+              <i data-lucide="terminal" class="w-5 h-5" style="color: var(--foreground);"></i>
+            </div>
+            <h3 class="font-semibold mb-2">Prompts MVP prêts à l'emploi</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Copiez des prompts optimisés pour Lovable, v0 et Replit pour coder votre MVP immédiatement. Passez de l'idée au prototype en quelques heures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-20" style="background-color: var(--muted);">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">De l'idée au plan d'action en 3 clics</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Un processus simple et rapide, propulsé par l'IA.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="reveal text-center">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">1</div>
+            <h3 class="font-semibold mb-2">Décrivez votre idée</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Saisissez votre concept en quelques phrases, ou laissez l'IA vous en suggérer une basée sur les tendances du moment.</p>
+          </div>
+          <div class="reveal text-center">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">2</div>
+            <h3 class="font-semibold mb-2">L'IA analyse en profondeur</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">En moins de 60 secondes, Ventuross lance 4 phases d'analyse : recherche web, scan communautaire, évaluation multicritère, génération de frameworks.</p>
+          </div>
+          <div class="reveal text-center">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">3</div>
+            <h3 class="font-semibold mb-2">Consultez votre rapport</h3>
+            <p class="text-sm" style="color: var(--muted-foreground);">Scores, graphique radar, forces/faiblesses, verdict, plan Go-To-Market et prompts MVP. Tout pour décider et agir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report showcase -->
+    <section id="report" class="py-20">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Un rapport complet, pas juste un score</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Chaque analyse génère un rapport détaillé et actionnable.</p>
+        </div>
+
+        <!-- Report mockup -->
+        <div class="reveal rounded-card p-6 md:p-8" style="background-color: var(--card); border: 1px solid var(--border);">
+          <!-- Tabs -->
+          <div class="flex gap-1 mb-6 overflow-x-auto pb-2" style="border-bottom: 1px solid var(--border);">
+            <button class="report-tab active px-4 py-2 text-sm font-medium rounded-t-lg" data-tab="overview">Vue d'ensemble</button>
+            <button class="report-tab px-4 py-2 text-sm font-medium rounded-t-lg" data-tab="frameworks">Frameworks</button>
+            <button class="report-tab px-4 py-2 text-sm font-medium rounded-t-lg" data-tab="gtm">Go-To-Market</button>
+            <button class="report-tab px-4 py-2 text-sm font-medium rounded-t-lg" data-tab="mvp">Kit de Construction</button>
+          </div>
+
+          <!-- Tab: Overview -->
+          <div class="report-panel" id="panel-overview">
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Radar chart -->
+              <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <h4 class="text-sm font-medium mb-4" style="color: var(--muted-foreground);">Graphique Radar</h4>
+                <svg viewBox="0 0 300 260" class="w-full max-w-xs mx-auto">
+                  <!-- Grid -->
+                  <polygon points="150,30 250,95 220,210 80,210 50,95" class="radar-grid"/>
+                  <polygon points="150,62 218,108 198,192 102,192 82,108" class="radar-grid"/>
+                  <polygon points="150,94 186,121 176,174 124,174 114,121" class="radar-grid"/>
+                  <!-- Data shape -->
+                  <polygon points="150,42 238,100 190,205 95,180 70,100" class="radar-shape"/>
+                  <!-- Labels -->
+                  <text x="150" y="20" text-anchor="middle" class="radar-label">Marché (82)</text>
+                  <text x="268" y="95" text-anchor="start" class="radar-label">Problème (75)</text>
+                  <text x="230" y="225" text-anchor="start" class="radar-label">Faisabilité (68)</text>
+                  <text x="70" y="225" text-anchor="end" class="radar-label">Financier (85)</text>
+                  <text x="32" y="95" text-anchor="end" class="radar-label">ACP (72)</text>
+                </svg>
+              </div>
+              <!-- Scores + strengths/weaknesses -->
+              <div class="space-y-4">
+                <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                  <div class="text-sm mb-1" style="color: var(--muted-foreground);">Score Global</div>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-3xl font-bold" style="color: oklch(0.6 0.2 145);">78</span>
+                    <span class="text-sm" style="color: var(--muted-foreground);">/ 100</span>
+                  </div>
+                  <div class="progress-bar mt-2">
+                    <div class="progress-fill" style="width: 78%; background: oklch(0.6 0.2 145);"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-card p-3" style="background-color: var(--muted); border: 1px solid var(--border);">
+                    <div class="text-xs mb-1" style="color: var(--muted-foreground);">Marché</div>
+                    <span class="text-xl font-bold" style="color: oklch(0.6 0.2 145);">82</span>
+                    <span class="text-xs" style="color: var(--muted-foreground);">/100</span>
+                  </div>
+                  <div class="rounded-card p-3" style="background-color: var(--muted); border: 1px solid var(--border);">
+                    <div class="text-xs mb-1" style="color: var(--muted-foreground);">Problème</div>
+                    <span class="text-xl font-bold" style="color: oklch(0.6 0.2 145);">7.5</span>
+                    <span class="text-xs" style="color: var(--muted-foreground);">/10</span>
+                  </div>
+                  <div class="rounded-card p-3" style="background-color: var(--muted); border: 1px solid var(--border);">
+                    <div class="text-xs mb-1" style="color: var(--muted-foreground);">Faisabilité</div>
+                    <span class="text-xl font-bold" style="color: oklch(0.8 0.15 85);">68</span>
+                    <span class="text-xs" style="color: var(--muted-foreground);">/100</span>
+                  </div>
+                  <div class="rounded-card p-3" style="background-color: var(--muted); border: 1px solid var(--border);">
+                    <div class="text-xs mb-1" style="color: var(--muted-foreground);">Financier</div>
+                    <span class="text-xl font-bold" style="color: oklch(0.6 0.2 145);">85</span>
+                    <span class="text-xs" style="color: var(--muted-foreground);">/100</span>
+                  </div>
+                </div>
+                <!-- Strengths / Weaknesses -->
+                <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                  <h4 class="text-sm font-medium mb-3">Forces & Faiblesses</h4>
+                  <div class="space-y-1.5 text-sm">
+                    <div class="flex items-start gap-2"><span style="color: oklch(0.6 0.2 145);" class="font-bold">+</span> Marché en forte croissance (CAGR 23%)</div>
+                    <div class="flex items-start gap-2"><span style="color: oklch(0.6 0.2 145);" class="font-bold">+</span> Problème fréquemment mentionné sur Reddit</div>
+                    <div class="flex items-start gap-2"><span style="color: oklch(0.6 0.2 145);" class="font-bold">+</span> Peu de concurrents directs identifiés</div>
+                    <div class="flex items-start gap-2"><span style="color: var(--destructive);" class="font-bold">−</span> Complexité technique élevée</div>
+                    <div class="flex items-start gap-2"><span style="color: var(--destructive);" class="font-bold">−</span> Cycle de vente potentiellement long</div>
+                    <div class="flex items-start gap-2"><span style="color: var(--destructive);" class="font-bold">−</span> Besoin de partenariats pour la distribution</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Verdict -->
+            <div class="mt-6 rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+              <h4 class="text-sm font-medium mb-2 flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4" style="color: oklch(0.6 0.2 145);"></i>
+                Verdict
+              </h4>
+              <p class="text-sm" style="color: var(--muted-foreground);">Cette idée présente un fort potentiel avec un marché en croissance et un problème clairement identifié par la communauté. La faisabilité technique requiert une attention particulière, mais les fondamentaux business sont solides. Recommandation : lancer un MVP rapidement pour valider l'acquisition.</p>
+            </div>
+          </div>
+
+          <!-- Tab: Frameworks -->
+          <div class="report-panel hidden" id="panel-frameworks">
+            <div class="space-y-4">
+              <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <h4 class="text-sm font-medium mb-3">Value Ladder</h4>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3 text-sm">
+                    <span class="px-2 py-0.5 rounded text-xs font-medium" style="background: oklch(0.6 0.2 145 / 20%); color: oklch(0.6 0.2 145);">Gratuit</span>
+                    <span>Lead Magnet — Audit gratuit de 5 minutes</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-sm">
+                    <span class="px-2 py-0.5 rounded text-xs font-medium" style="background: oklch(0.65 0.15 250 / 20%); color: oklch(0.65 0.15 250);">9€/mois</span>
+                    <span>Offre d'entrée — Fonctionnalités essentielles</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-sm">
+                    <span class="px-2 py-0.5 rounded text-xs font-medium" style="background: oklch(0.8 0.15 85 / 20%); color: oklch(0.8 0.15 85);">49€/mois</span>
+                    <span>Offre cœur — Toutes les fonctionnalités</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-sm">
+                    <span class="px-2 py-0.5 rounded text-xs font-medium" style="background: oklch(0.7 0.15 330 / 20%); color: oklch(0.7 0.15 330);">299€/mois</span>
+                    <span>Offre premium — Support dédié et personnalisation</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <h4 class="text-sm font-medium mb-2">Score ACP</h4>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div>
+                    <div class="text-2xl font-bold" style="color: oklch(0.6 0.2 145);">8.2</div>
+                    <div class="text-xs" style="color: var(--muted-foreground);">Audience</div>
+                  </div>
+                  <div>
+                    <div class="text-2xl font-bold" style="color: oklch(0.6 0.2 145);">7.5</div>
+                    <div class="text-xs" style="color: var(--muted-foreground);">Communauté</div>
+                  </div>
+                  <div>
+                    <div class="text-2xl font-bold" style="color: oklch(0.8 0.15 85);">6.8</div>
+                    <div class="text-xs" style="color: var(--muted-foreground);">Produit</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Go-To-Market -->
+          <div class="report-panel hidden" id="panel-gtm">
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">1</div>
+                <div>
+                  <h4 class="text-sm font-semibold">Semaine 1 — Validation du concept</h4>
+                  <p class="text-sm mt-1" style="color: var(--muted-foreground);">Interviews utilisateurs, landing page, premières inscriptions sur liste d'attente.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">2</div>
+                <div>
+                  <h4 class="text-sm font-semibold">Semaine 2 — Construction du MVP</h4>
+                  <p class="text-sm mt-1" style="color: var(--muted-foreground);">Développement des fonctionnalités clés avec les prompts MVP générés.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">3</div>
+                <div>
+                  <h4 class="text-sm font-semibold">Semaine 3 — Premiers utilisateurs</h4>
+                  <p class="text-sm mt-1" style="color: var(--muted-foreground);">Beta privée, feedback loop, itérations rapides sur le produit.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">4</div>
+                <div>
+                  <h4 class="text-sm font-semibold">Semaine 4 — Lancement et itération</h4>
+                  <p class="text-sm mt-1" style="color: var(--muted-foreground);">Lancement public, acquisition des premiers clients payants, métriques clés.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: MVP Kit -->
+          <div class="report-panel hidden" id="panel-mvp">
+            <div class="space-y-4">
+              <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="terminal" class="w-4 h-4" style="color: var(--muted-foreground);"></i>
+                  <h4 class="text-sm font-medium">Prompt pour Lovable</h4>
+                </div>
+                <div class="rounded-lg p-3 text-xs font-mono" style="background-color: var(--background); border: 1px solid var(--border); color: var(--muted-foreground);">
+                  Crée une application SaaS avec Next.js et Tailwind CSS qui permet aux utilisateurs de [description de votre idée]. Inclus : authentification, dashboard utilisateur, système de paiement Stripe...
+                </div>
+              </div>
+              <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="terminal" class="w-4 h-4" style="color: var(--muted-foreground);"></i>
+                  <h4 class="text-sm font-medium">Prompt pour v0</h4>
+                </div>
+                <div class="rounded-lg p-3 text-xs font-mono" style="background-color: var(--background); border: 1px solid var(--border); color: var(--muted-foreground);">
+                  Design a modern dashboard UI for [votre concept] with a sidebar navigation, analytics cards, data tables, and a clean dark mode theme using shadcn/ui components...
+                </div>
+              </div>
+              <div class="rounded-card p-4" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="terminal" class="w-4 h-4" style="color: var(--muted-foreground);"></i>
+                  <h4 class="text-sm font-medium">Prompt pour Replit</h4>
+                </div>
+                <div class="rounded-lg p-3 text-xs font-mono" style="background-color: var(--background); border: 1px solid var(--border); color: var(--muted-foreground);">
+                  Build a full-stack web app for [votre concept] with Python Flask backend, SQLite database, and a simple responsive frontend. Include user auth and REST API...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Ladder & GTM -->
+    <section class="py-20" style="background-color: var(--muted);">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Pas juste une analyse. Un plan d'action.</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Chaque rapport inclut des frameworks business concrets et personnalisés.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Value Ladder -->
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <h3 class="font-semibold mb-4 flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Value Ladder générée
+            </h3>
+            <div class="space-y-3">
+              <div class="rounded-lg p-3 flex items-center justify-between" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div>
+                  <div class="text-sm font-medium">Gratuit</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Lead Magnet — Audit de 5 min</div>
+                </div>
+                <span class="text-sm font-bold" style="color: oklch(0.6 0.2 145);">0€</span>
+              </div>
+              <div class="rounded-lg p-3 flex items-center justify-between" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div>
+                  <div class="text-sm font-medium">Starter</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Offre d'entrée</div>
+                </div>
+                <span class="text-sm font-bold">9€<span class="text-xs font-normal" style="color: var(--muted-foreground);">/mois</span></span>
+              </div>
+              <div class="rounded-lg p-3 flex items-center justify-between" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div>
+                  <div class="text-sm font-medium">Pro</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Toutes les fonctionnalités</div>
+                </div>
+                <span class="text-sm font-bold">49€<span class="text-xs font-normal" style="color: var(--muted-foreground);">/mois</span></span>
+              </div>
+              <div class="rounded-lg p-3 flex items-center justify-between" style="background-color: var(--muted); border: 1px solid var(--border);">
+                <div>
+                  <div class="text-sm font-medium">Enterprise</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Support dédié + personnalisation</div>
+                </div>
+                <span class="text-sm font-bold">299€<span class="text-xs font-normal" style="color: var(--muted-foreground);">/mois</span></span>
+              </div>
+            </div>
+          </div>
+          <!-- GTM Plan -->
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <h3 class="font-semibold mb-4 flex items-center gap-2">
+              <i data-lucide="rocket" class="w-4 h-4"></i>
+              Plan Go-To-Market (4 semaines)
+            </h3>
+            <div class="space-y-4">
+              <div class="flex gap-3">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background-color: oklch(0.6 0.2 145 / 20%); color: oklch(0.6 0.2 145);">1</div>
+                <div>
+                  <div class="text-sm font-medium">Validation du concept</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Interviews, landing page, liste d'attente</div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background-color: oklch(0.6 0.2 145 / 20%); color: oklch(0.6 0.2 145);">2</div>
+                <div>
+                  <div class="text-sm font-medium">Construction du MVP</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Développement, prompts MVP, itération</div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background-color: oklch(0.6 0.2 145 / 20%); color: oklch(0.6 0.2 145);">3</div>
+                <div>
+                  <div class="text-sm font-medium">Premiers utilisateurs</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Beta privée, feedback, ajustements</div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background-color: oklch(0.6 0.2 145 / 20%); color: oklch(0.6 0.2 145);">4</div>
+                <div>
+                  <div class="text-sm font-medium">Lancement et itération</div>
+                  <div class="text-xs" style="color: var(--muted-foreground);">Lancement public, acquisition, métriques</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="py-20">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Pourquoi Ventuross ?</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Comparez par vous-même.</p>
+        </div>
+        <div class="reveal rounded-card overflow-hidden" style="border: 1px solid var(--border);">
+          <div class="overflow-x-auto">
+            <table class="comparison-table w-full text-sm">
+              <thead>
+                <tr style="background-color: var(--muted);">
+                  <th class="font-medium" style="color: var(--muted-foreground);"></th>
+                  <th class="font-medium" style="color: var(--muted-foreground);">Recherche manuelle</th>
+                  <th class="font-medium" style="color: var(--muted-foreground);">ChatGPT seul</th>
+                  <th class="font-medium">
+                    <span class="flex items-center gap-1">
+                      <i data-lucide="sparkles" class="w-3 h-3"></i>
+                      Ventuross
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody style="background-color: var(--card);">
+                <tr>
+                  <td class="font-medium">Données de marché réelles</td>
+                  <td style="color: var(--muted-foreground);">Oui (des heures)</td>
+                  <td style="color: var(--destructive);">Non (hallucinations)</td>
+                  <td style="color: oklch(0.6 0.2 145);" class="font-medium">Oui (automatisé)</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">Scoring structuré</td>
+                  <td style="color: var(--destructive);">Non</td>
+                  <td style="color: var(--muted-foreground);">Basique</td>
+                  <td style="color: oklch(0.6 0.2 145);" class="font-medium">4 axes + score global</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">Signaux communautaires</td>
+                  <td style="color: var(--muted-foreground);">Manuel (Reddit...)</td>
+                  <td style="color: var(--destructive);">Non</td>
+                  <td style="color: oklch(0.6 0.2 145);" class="font-medium">Automatisé</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">Frameworks business</td>
+                  <td style="color: var(--muted-foreground);">À faire soi-même</td>
+                  <td style="color: var(--muted-foreground);">Générique</td>
+                  <td style="color: oklch(0.6 0.2 145);" class="font-medium">Personnalisés</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">Prompts MVP</td>
+                  <td style="color: var(--destructive);">Non</td>
+                  <td style="color: var(--muted-foreground);">Possible</td>
+                  <td style="color: oklch(0.6 0.2 145);" class="font-medium">Optimisés</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">Temps</td>
+                  <td style="color: var(--destructive);">Des jours</td>
+                  <td style="color: var(--muted-foreground);">~10 min</td>
+                  <td style="color: oklch(0.6 0.2 145);" class="font-bold">~60 secondes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+     <section class="py-20" style="background-color: var(--muted);">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Ce qu'ils en disent</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Des entrepreneurs qui ont validé leurs idées avec Ventuross.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="flex items-center gap-1 mb-3">
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+            </div>
+            <p class="text-sm mb-4" style="color: var(--muted-foreground);">"J'ai testé 3 idées en 5 minutes. Le rapport m'a convaincu de pivoter vers la meilleure. J'aurais perdu des semaines à faire ça manuellement."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--muted); color: var(--foreground);">TL</div>
+              <div>
+                <div class="text-sm font-medium">Thomas L.</div>
+                <div class="text-xs" style="color: var(--muted-foreground);">Solopreneur</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="flex items-center gap-1 mb-3">
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+            </div>
+            <p class="text-sm mb-4" style="color: var(--muted-foreground);">"Les prompts MVP m'ont fait gagner un temps fou. J'ai copié le prompt Lovable et j'avais un prototype fonctionnel en 2 heures."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--muted); color: var(--foreground);">SM</div>
+              <div>
+                <div class="text-sm font-medium">Sarah M.</div>
+                <div class="text-xs" style="color: var(--muted-foreground);">Développeuse Full-Stack</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <div class="flex items-center gap-1 mb-3">
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+              <i data-lucide="star" class="w-4 h-4" style="color: oklch(0.8 0.15 85); fill: oklch(0.8 0.15 85);"></i>
+            </div>
+            <p class="text-sm mb-4" style="color: var(--muted-foreground);">"Le tableau comparatif des idées m'a permis de prendre une décision éclairée. Les données de marché réelles font toute la différence avec ChatGPT."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--muted); color: var(--foreground);">AR</div>
+              <div>
+                <div class="text-sm font-medium">Alexandre R.</div>
+                <div class="text-xs" style="color: var(--muted-foreground);">CEO & Co-fondateur</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+   -->
+    
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Des prix simples et transparents</h2>
+          <p class="text-base" style="color: var(--muted-foreground);">Commencez gratuitement. Passez à Pro quand vous êtes prêt.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Free -->
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <h3 class="font-semibold mb-1">Free</h3>
+            <p class="text-sm mb-4" style="color: var(--muted-foreground);">Pour découvrir Ventuross</p>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-4xl font-bold">0€</span>
+              <span class="text-sm" style="color: var(--muted-foreground);">/mois</span>
+            </div>
+            <ul class="space-y-2 mb-6 text-sm">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                3 analyses par mois
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Générateur d'idées
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Score global
+              </li>
+            </ul>
+            <a href="#" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-medium border" style="border-color: var(--border); color: var(--foreground);">
+              Commencer gratuitement
+            </a>
+          </div>
+          <!-- Pro -->
+          <div class="reveal rounded-card p-6 relative" style="background-color: var(--card); border: 2px solid var(--primary);">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-xs font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">Populaire</div>
+            <h3 class="font-semibold mb-1">Pro</h3>
+            <p class="text-sm mb-4" style="color: var(--muted-foreground);">Pour les entrepreneurs sérieux</p>
+            <div class="flex items-baseline gap-1 mb-1">
+              <span class="text-4xl font-bold">19€</span>
+              <span class="text-sm" style="color: var(--muted-foreground);">/mois</span>
+            </div>
+            <p class="text-xs mb-6" style="color: var(--muted-foreground);">ou 15€/mois (facturation annuelle)</p>
+            <ul class="space-y-2 mb-6 text-sm">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Analyses illimitées
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Recherche web en temps réel
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Signaux communautaires
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Tous les frameworks business
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Prompts MVP
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Historique complet
+              </li>
+            </ul>
+            <a href="#" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">
+              Essayer Pro
+            </a>
+          </div>
+          <!-- Team -->
+          <div class="reveal rounded-card p-6" style="background-color: var(--card); border: 1px solid var(--border);">
+            <h3 class="font-semibold mb-1">Team</h3>
+            <p class="text-sm mb-4" style="color: var(--muted-foreground);">Pour les équipes et agences</p>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-4xl font-bold">49€</span>
+              <span class="text-sm" style="color: var(--muted-foreground);">/mois</span>
+            </div>
+            <ul class="space-y-2 mb-6 text-sm">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Tout de Pro
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Collaboration équipe
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Export PDF des rapports
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: oklch(0.6 0.2 145);"></i>
+                Support prioritaire
+              </li>
+            </ul>
+            <a href="#" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-medium border" style="border-color: var(--border); color: var(--foreground);">
+              Contacter
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20" style="background-color: var(--muted);">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Questions fréquentes</h2>
+        </div>
+        <div class="space-y-2 reveal">
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              Comment Ventuross est différent de ChatGPT ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Contrairement à ChatGPT qui s'appuie sur des connaissances statiques, Ventuross effectue une recherche web en temps réel pour obtenir des données de marché actualisées. Il fournit un scoring structuré sur 4 axes, des signaux communautaires automatisés et des frameworks business personnalisés — pas juste du texte générique.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              D'où viennent les données de marché ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Nos données proviennent d'une recherche web en temps réel via des modèles IA spécialisés. Nous interrogeons des sources actualisées pour la taille du marché, les taux de croissance, les concurrents et les tendances — pas des connaissances statiques périmées.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              Que sont les signaux communautaires ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Ce sont des données extraites automatiquement de Reddit et d'autres forums. Nous analysons les discussions pour identifier les frustrations, besoins et opportunités réels mentionnés par de vraies personnes — un indicateur fiable de la demande du marché.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              Puis-je analyser n'importe quelle idée ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Oui, décrivez votre concept de startup en quelques phrases et notre moteur d'analyse fait le reste. Que ce soit un SaaS, une marketplace, une app mobile ou un produit physique, Ventuross s'adapte à votre idée.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              Les prompts MVP fonctionnent-ils vraiment ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Absolument. Les prompts sont optimisés pour chaque plateforme (Lovable, v0, Replit) et générés spécifiquement pour votre idée. Ils incluent la stack technique, les fonctionnalités clés et l'architecture recommandée pour votre MVP.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              En combien de temps l'analyse est-elle prête ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Environ 60 secondes pour un rapport complet incluant les données de marché, le scoring, les signaux communautaires, les frameworks business et les prompts MVP.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-card" style="background-color: var(--card); border: 1px solid var(--border);">
+            <button class="faq-toggle w-full flex items-center justify-between p-4 text-left text-sm font-medium">
+              Quelles langues sont supportées ?
+              <i data-lucide="chevron-down" class="w-4 h-4 faq-chevron shrink-0" style="color: var(--muted-foreground);"></i>
+            </button>
+            <div class="faq-answer px-4 text-sm" style="color: var(--muted-foreground);">
+              <p class="pb-4">Ventuross supporte le français, l'anglais et l'espagnol. Vous pouvez saisir votre idée et recevoir votre rapport dans la langue de votre choix.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="cta-final" class="py-20 md:py-32">
+      <div class="max-w-3xl mx-auto px-4 text-center reveal">
+        <div class="inline-flex items-center gap-2 mb-4">
+          <i data-lucide="sparkles" class="w-6 h-6" style="color: var(--primary);"></i>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">Votre prochaine startup commence ici</h2>
+        <p class="text-lg mb-8" style="color: var(--muted-foreground);">Arrêtez de deviner. Commencez à valider.</p>
+        <a href="#" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-lg font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          Analyser mon idée gratuitement
+        </a>
+        <p class="text-sm mt-4" style="color: var(--muted-foreground);">Gratuit, sans carte bancaire. Résultats en 60 secondes.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid var(--border);">
+    <div class="max-w-4xl mx-auto px-4 py-12">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <a href="#" class="flex items-center gap-2 text-lg font-bold tracking-tight mb-3" style="color: var(--foreground);">
+            <i data-lucide="sparkles" class="w-5 h-5" style="color: var(--primary);"></i>
+            Ventuross
+          </a>
+          <p class="text-sm" style="color: var(--muted-foreground);">L'IA qui transforme vos idées en business plans.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold mb-3">Produit</h4>
+          <ul class="space-y-2 text-sm" style="color: var(--muted-foreground);">
+            <li><a href="#features" class="hover:opacity-80">Fonctionnalités</a></li>
+            <li><a href="#pricing" class="hover:opacity-80">Pricing</a></li>
+            <li><a href="#faq" class="hover:opacity-80">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold mb-3">Légal</h4>
+          <ul class="space-y-2 text-sm" style="color: var(--muted-foreground);">
+            <li><a href="#" class="hover:opacity-80">Mentions légales</a></li>
+            <li><a href="#" class="hover:opacity-80">Politique de confidentialité</a></li>
+            <li><a href="#" class="hover:opacity-80">CGU</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 text-center text-sm" style="border-top: 1px solid var(--border); color: var(--muted-foreground);">
+        &copy; 2026 Ventuross. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    // Check saved theme
+    if (localStorage.getItem('theme') === 'light') {
+      html.classList.add('no-transition');
+      html.classList.remove('dark');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          html.classList.remove('no-transition');
+        });
+      });
+    }
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.add('no-transition');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          html.classList.remove('no-transition');
+        });
+      });
+    });
+
+    // Scroll reveal animations
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        // Toggle current
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Report tabs
+    document.querySelectorAll('.report-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        // Update tab styles
+        document.querySelectorAll('.report-tab').forEach(t => {
+          t.classList.remove('active');
+          t.style.backgroundColor = 'transparent';
+          t.style.color = 'var(--muted-foreground)';
+        });
+        tab.classList.add('active');
+        tab.style.backgroundColor = 'var(--muted)';
+        tab.style.color = 'var(--foreground)';
+        // Show panel
+        document.querySelectorAll('.report-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('panel-' + target).classList.remove('hidden');
+      });
+    });
+
+    // Set initial active tab style
+    const activeTab = document.querySelector('.report-tab.active');
+    if (activeTab) {
+      activeTab.style.backgroundColor = 'var(--muted)';
+      activeTab.style.color = 'var(--foreground)';
+    }
+    document.querySelectorAll('.report-tab:not(.active)').forEach(t => {
+      t.style.color = 'var(--muted-foreground)';
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
